@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'io.quarkus' version "3.25.0"
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    implementation 'io.quarkus:quarkus-bom:3.25.0'
+    implementation 'io.quarkus:quarkus-rest-jackson:3.25.0'
+//    implementation 'io.quarkus:quarkus-resteasy-reactive-jackson:3.15.6'
+    implementation 'io.quarkus:quarkus-smallrye-openapi:3.25.0'
+    implementation 'io.quarkus.arc:arc:3.25.0'
+
+//    testImplementation 'io.quarkus:quarkus-junit5'
+//    testImplementation 'io.rest-assured:rest-assured'
+}
+
+group = 'com.example'
+version = '1.0.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
